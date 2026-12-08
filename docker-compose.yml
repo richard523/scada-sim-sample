@@ -1,0 +1,40 @@
+services:
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: scada_timescaledb
+    environment:
+      POSTGRES_USER: scada
+      POSTGRES_PASSWORD: scada_password
+      POSTGRES_DB: scada_db
+    # Host port 5433 (a local PostgreSQL already owns 5432 on this machine).
+    # DATABASE_URL for all services: postgresql://scada:scada_password@localhost:5433/scada_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - scada_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scada -d scada_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  # Optional: docker compose --profile grafana up -d
+  # Datasource + dashboard are auto-provisioned on first start.
+  grafana:
+    image: grafana/grafana:latest
+    container_name: scada_grafana
+    profiles: ["grafana"]
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin_password
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana_dashboard.json:/var/lib/grafana/dashboards/scada-pump-fleet.json:ro
+    depends_on:
+      - timescaledb
+
+volumes:
+  scada_pgdata:

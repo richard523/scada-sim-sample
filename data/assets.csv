@@ -1,0 +1,11 @@
+device_id,unit_id,station_name,max_pressure_psi,max_temp_c,max_vibration_mms
+ST1_PUMP_01,1,North Booster,55,85,7.5
+ST1_PUMP_02,2,North Booster,55,85,7.5
+ST1_PUMP_03,3,North Booster,55,85,7.5
+ST1_PUMP_04,4,North Booster,55,85,7.5
+ST1_PUMP_05,5,North Booster,55,85,7.5
+ST2_PUMP_01,6,South Transfer,65,90,8
+ST2_PUMP_02,7,South Transfer,65,90,8
+ST2_PUMP_03,8,South Transfer,65,90,8
+ST2_PUMP_04,9,South Transfer,65,90,8
+ST2_PUMP_05,10,South Transfer,65,90,8

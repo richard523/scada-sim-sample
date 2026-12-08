@@ -1,0 +1,20 @@
+# Interview prep material (solutions / answer keys) — never commit
+docs/
+practice/
+practice_queries.sql
+cheatsheet.md
+quiz-*.md
+round*-*.md
+
+# Runtime artifacts
+logs/
+*.pid
+*.png
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store

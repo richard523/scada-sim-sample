@@ -1,0 +1,66 @@
+{
+  "title": "SCADA Pump Fleet Telemetry",
+  "uid": "scada-pump-fleet",
+  "timezone": "browser",
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Fleet Pressure (PSI)",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "SELECT ts AS time, device_id AS metric, pressure_psi AS value FROM pump_telemetry WHERE $__timeFilter(ts) ORDER BY ts;"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Fleet Vibration (mm/s)",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "SELECT ts AS time, device_id AS metric, vibration_mms AS value FROM pump_telemetry WHERE $__timeFilter(ts) ORDER BY ts;"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Station Uptime % (hourly)",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "SELECT time_bucket('1 hour', ts) AS time, device_id AS metric, (SUM(CASE WHEN is_running THEN 1 ELSE 0 END)::float / COUNT(*)) * 100 AS value FROM pump_telemetry WHERE $__timeFilter(ts) GROUP BY 1, 2 ORDER BY 1;"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "Active Unacknowledged Alarms",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT ts, device_id, severity, alarm_type, metric_value FROM alarm_events WHERE acknowledged = FALSE ORDER BY ts DESC LIMIT 25;"
+        }
+      ]
+    }
+  ]
+}

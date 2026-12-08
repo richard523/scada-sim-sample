@@ -1,0 +1,16 @@
+apiVersion: 1
+datasources:
+  - name: TimescaleDB
+    uid: scada-timescaledb
+    type: postgres
+    access: proxy
+    url: timescaledb:5432
+    user: scada
+    secureJsonData:
+      password: scada_password
+    isDefault: true
+    jsonData:
+      database: scada_db
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: true
